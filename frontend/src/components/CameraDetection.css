@@ -1,0 +1,58 @@
+
+.camera-container {
+  background: #11263b;
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 20px;
+  color: white;
+}
+
+.camera-container h2 {
+  margin-bottom: 20px;
+}
+
+.camera-status {
+  margin-bottom: 15px;
+  color: #9ecaff;
+}
+
+.camera-video {
+  width: 100%;
+  max-width: 800px;
+  min-height: 250px;
+  background: #050d19;
+  border: 2px solid #294966;
+  border-radius: 10px;
+  display: block;
+  object-fit: contain;
+}
+
+.camera-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.camera-buttons button {
+  background: #1769aa;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.camera-buttons button:hover {
+  background: #2589d8;
+}
+
+.error-message {
+  color: #ff7777;
+  margin-top: 15px;
+}
+
+.success-message {
+  color: #66e6a2;
+  margin-top: 15px;
+}

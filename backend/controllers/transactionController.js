@@ -1,0 +1,86 @@
+
+const Vehicle = require("../models/Vehicle");
+const Transaction = require("../models/Transaction");
+
+const tollRates = {
+  Bike: 30,
+  Car: 100,
+  Bus: 150,
+  Truck: 200
+};
+
+// Create Transaction
+exports.createTransaction = async (req, res) => {
+  try {
+    const { vehicleNumber, paymentStatus } = req.body;
+
+    if (!vehicleNumber) {
+      return res.status(400).json({
+        success: false,
+        message: "Vehicle number is required"
+      });
+    }
+
+    const vehicle = await Vehicle.findOne({
+      vehicleNumber: vehicleNumber.toUpperCase().trim()
+    });
+
+    if (!vehicle) {
+      return res.status(404).json({
+        success: false,
+        message: "Vehicle not registered"
+      });
+    }
+
+    // Payment status simulation for project testing
+    const allowedStatuses = ["Pending", "Success", "Failed"];
+    const selectedStatus = paymentStatus || "Pending";
+
+    if (!allowedStatuses.includes(selectedStatus)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid payment status"
+      });
+    }
+
+    const transaction = await Transaction.create({
+      vehicleNumber: vehicle.vehicleNumber,
+      vehicleType: vehicle.vehicleType,
+      tollAmount: tollRates[vehicle.vehicleType],
+      paymentStatus: selectedStatus,
+      gateStatus: "CLOSED"
+    });
+
+    res.status(201).json({
+      success: true,
+      message: "Toll transaction created successfully",
+      transaction
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+// Get All Transactions
+exports.getTransactions = async (req, res) => {
+  try {
+    const transactions = await Transaction.find().sort({
+      createdAt: -1
+    });
+
+    res.json({
+      success: true,
+      transactions
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
