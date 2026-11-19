@@ -3,10 +3,13 @@ const router = express.Router();
 
 const {
   createTransaction,
-  getTransactions
+  getTransactions,
+  updatePaymentStatus
 } = require("../controllers/transactionController");
+
 
 router.post("/", createTransaction);
 router.get("/", getTransactions);
+router.patch("/:id/payment", updatePaymentStatus);
 
 module.exports = router;
