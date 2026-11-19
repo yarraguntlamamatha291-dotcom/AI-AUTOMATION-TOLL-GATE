@@ -27,8 +27,7 @@ import {
   CartesianGrid
 } from "recharts";
 
-const API_URL = "http://localhost:5000";
-
+const API_URL = "https://ai-automation-toll-gate-1.onrender.com";
 const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard },
   { name: "Vehicles", icon: Car },
@@ -287,13 +286,28 @@ alert("OCR detected: " + plateNumber);
     );
 
     // Step 3: Refresh vehicle records
-    await fetchData();
+    
+// Step 3: Create automatic toll transaction
+const transactionResponse = await API.post(
+  "/transactions",
+  {
+    vehicleNumber: plateNumber,
+    paymentStatus: "Pending"
+  }
+);
 
-    alert(
-      "Recognized Plate: " + plateNumber +
-      "\n" +
-      vehicleResponse.data.message
-    );
+// Step 4: Refresh vehicle and transaction records
+await fetchData();
+
+alert(
+  "Recognized Plate: " + plateNumber +
+  "\n" +
+  vehicleResponse.data.message +
+  "\n" +
+  transactionResponse.data.message +
+  "\nToll Amount: ₹" + transactionResponse.data.transaction.tollAmount
+);
+
 
   } catch (error) {
     console.error("Vehicle analysis failed:", error);
@@ -590,11 +604,15 @@ case "AI Detection":
   )}
 
   <button
-    onClick={handleAnalyzeVehicle}
-    disabled={!selectedImage}
-  >
-    Analyze Vehicle
-  </button>
+  type="button"
+  onClick={() => {
+    alert("Analyze button clicked!");
+    handleAnalyzeVehicle();
+  }}
+  disabled={!selectedImage}
+>
+  Analyze Vehicle
+</button>
 </div>
 
 

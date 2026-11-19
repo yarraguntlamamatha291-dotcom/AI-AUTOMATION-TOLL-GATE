@@ -1,4 +1,4 @@
-const Tesseract = require("tesseract.js");
+
 const express = require("express");
 const multer = require("multer");
 const { createWorker } = require("tesseract.js");
@@ -43,7 +43,9 @@ router.post("/frame", upload.single("image"), async (req, res) => {
     console.log("File name:", req.file.originalname);
 
     // Start Tesseract OCR
-    worker = await createWorker("eng");
+    worker = await createWorker("eng", 1, {  
+  logger: m => console.log(m)
+    });
 
     // Read text from the uploaded image
     const { data } = await worker.recognize(req.file.buffer);

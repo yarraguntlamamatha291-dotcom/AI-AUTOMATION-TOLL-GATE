@@ -43,6 +43,23 @@ exports.createTransaction = async (req, res) => {
       });
     }
 
+const existingTransaction = await Transaction.findOne({
+  vehicleNumber: vehicle.vehicleNumber,
+  paymentStatus: "Pending",
+  createdAt: {
+    $gte: new Date(Date.now() - 5 * 60 * 1000)
+  }
+});
+
+if (existingTransaction) {
+  return res.status(200).json({
+    success: true,
+    message: "Recent pending transaction already exists",
+    transaction: existingTransaction
+  });
+}
+
+
     const transaction = await Transaction.create({
       vehicleNumber: vehicle.vehicleNumber,
       vehicleType: vehicle.vehicleType,
