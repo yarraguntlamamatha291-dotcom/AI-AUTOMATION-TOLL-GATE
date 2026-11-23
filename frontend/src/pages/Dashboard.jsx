@@ -1,4 +1,5 @@
 
+import Analytics from "./Analytics";
 import API from "../services/api";
 import Transactions from "./Transactions";
 import React, { useState, useEffect } from "react";
@@ -453,7 +454,9 @@ function Dashboard({ onLogout }) {
                 <Activity size={30} />
                 <h3>Camera Status</h3>
                 <h2>Upload Mode</h2>
-                <p>Vehicle image upload is available; live camera is pending</p>
+                <p>
+                  Vehicle image upload is available; live camera is pending
+                </p>
               </div>
 
               <div className="stat-card">
@@ -493,7 +496,7 @@ function Dashboard({ onLogout }) {
               <button
                 type="button"
                 onClick={() => {
-                  alert("Analyze button clicked!");
+                  
                   handleAnalyzeVehicle();
                 }}
                 disabled={!selectedImage}
@@ -515,40 +518,52 @@ function Dashboard({ onLogout }) {
         );
 
       case "Analytics":
-        return (
-          <section className="page-section chart-section">
-            <h2>Analytics Overview</h2>
-            <p>Actual daily transaction activity for the last 7 days</p>
-
-            <div className="chart-container">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData}>
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    stroke="#263653"
-                  />
-                  <XAxis dataKey="day" stroke="#9aacc9" />
-                  <YAxis stroke="#9aacc9" allowDecimals={false} />
-                  <Tooltip />
-                  <Bar
-                    dataKey="vehicles"
-                    fill="#00bfff"
-                    radius={[5, 5, 0, 0]}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </section>
-        );
+        return <Analytics />;
 
       case "Settings":
         return (
           <section className="page-section">
-            <h2>Settings</h2>
+            <h2>System Settings</h2>
+            <p>Manage your AI Toll Gate system information.</p>
+
+            <div className="stats-grid">
+              <div className="stat-card">
+                <Settings size={30} />
+                <h3>Admin Profile</h3>
+                <p>Administrator</p>
+                <p>Role: System Admin</p>
+              </div>
+
+              <div className="stat-card">
+                <Activity size={30} />
+                <h3>System Information</h3>
+                <p>Project: AI Automation Toll Gate</p>
+                <p>Technology: MERN Stack</p>
+                <p>Database: MongoDB Atlas</p>
+              </div>
+
+              <div className="stat-card">
+                <Car size={30} />
+                <h3>Toll Charges</h3>
+                <p>Bike: ₹30</p>
+                <p>Car: ₹100</p>
+                <p>Bus: ₹150</p>
+                <p>Truck: ₹200</p>
+              </div>
+
+              <div className="stat-card">
+                <Users size={30} />
+                <h3>System Features</h3>
+                <p>Vehicle Registration</p>
+                <p>AI Number Plate Recognition</p>
+                <p>Digital Toll Transactions</p>
+                <p>Payment Management</p>
+              </div>
+            </div>
 
             <div className="stat-card">
-              <Settings size={35} />
-              <h3>Admin Settings</h3>
+              <h3>Admin Account</h3>
+              <p>Click below to safely exit the admin dashboard.</p>
 
               <button
                 className="logout-button"

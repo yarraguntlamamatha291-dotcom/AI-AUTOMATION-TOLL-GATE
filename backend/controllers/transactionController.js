@@ -42,10 +42,9 @@ exports.createTransaction = async (req, res) => {
       });
     }
 
-    // Prevent duplicate pending transactions within 5 minutes
+    // Prevent duplicate transactions within 5 minutes
     const existingTransaction = await Transaction.findOne({
       vehicleNumber: vehicle.vehicleNumber,
-      paymentStatus: "Pending",
       createdAt: {
         $gte: new Date(Date.now() - 5 * 60 * 1000)
       }
@@ -54,7 +53,7 @@ exports.createTransaction = async (req, res) => {
     if (existingTransaction) {
       return res.status(200).json({
         success: true,
-        message: "Recent pending transaction already exists",
+        message: "Recent transaction already exists. Duplicate prevented.",
         transaction: existingTransaction
       });
     }
