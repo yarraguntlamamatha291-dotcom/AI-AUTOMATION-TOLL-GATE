@@ -1,4 +1,4 @@
-
+import Webcam from "react-webcam";
 import Analytics from "./Analytics";
 import API from "../services/api";
 import Transactions from "./Transactions";
@@ -60,6 +60,8 @@ function Dashboard({ onLogout }) {
   const [error, setError] = useState("");
 
   const [selectedImage, setSelectedImage] = useState(null);
+  const [cameraEnabled, setCameraEnabled] = useState(false);
+const webcamRef = React.useRef(null);
   const [imagePreview, setImagePreview] = useState("");
 
   const handleImageChange = (event) => {
@@ -72,9 +74,11 @@ function Dashboard({ onLogout }) {
       return;
     }
 
+
     setSelectedImage(file);
     setImagePreview(URL.createObjectURL(file));
   };
+
 
   // Fetch data from MongoDB
   const fetchData = async () => {
@@ -227,7 +231,35 @@ function Dashboard({ onLogout }) {
       icon: Users
     }
   ];
+// Capture image from webcam
+const captureImage = async () => {
+  try {
+    const imageSrc = webcamRef.current?.getScreenshot();
 
+    if (!imageSrc) {
+      alert("Unable to capture image. Please check your camera.");
+      return;
+    }
+
+    const response = await fetch(imageSrc);
+    const blob = await response.blob();
+
+    const imageFile = new File(
+      [blob],
+      "vehicle-capture.jpg",
+      { type: "image/jpeg" }
+    );
+
+    setSelectedImage(imageFile);
+    setImagePreview(imageSrc);
+    setCameraEnabled(false);
+
+    alert("Vehicle image captured successfully!");
+  } catch (error) {
+    console.error("Camera capture error:", error);
+    alert("Unable to capture vehicle image.");
+  }
+};
   // AI vehicle detection
   const handleAnalyzeVehicle = async () => {
     if (!selectedImage) {
@@ -470,6 +502,46 @@ function Dashboard({ onLogout }) {
             <div className="stat-card">
               <h3>Upload Vehicle Image</h3>
               <p>Select a vehicle image from your computer.</p>
+            <div style={{ marginBottom: "15px" }}>
+  <button
+    type="button"
+    onClick={() => setCameraEnabled(true)}
+  >
+    Start Camera
+  </button>
+
+  {cameraEnabled && (
+    <div style={{ marginTop: "15px" }}>
+      <Webcam
+        ref={webcamRef}
+        audio={false}
+        screenshotFormat="image/jpeg"
+        videoConstraints={{ facingMode: "user" }}
+        style={{
+          width: "100%",
+          maxWidth: "400px",
+          borderRadius: "10px"
+        }}
+      />
+
+      <div>
+        <button
+          type="button"
+          onClick={captureImage}
+        >
+          Capture Image
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setCameraEnabled(false)}
+        >
+          Stop Camera
+        </button>
+      </div>
+    </div>
+  )}
+</div>
 
               <input
                 type="file"

@@ -39,36 +39,46 @@ router.post("/frame", upload.single("image"), async (req, res) => {
       });
     }
 
-    console.log("Vehicle image received!");
-    console.log("File name:", req.file.originalname);
+    console.log("Vehicle image received:", req.file.originalname);
 
-    // Start Tesseract OCR
-    worker = await createWorker("eng", 1, {  
-  logger: m => console.log(m)
+    worker = await createWorker("eng");
+
+    await worker.setParameters({
+      tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+      tessedit_pageseg_mode: "7"
     });
 
-    // Read text from the uploaded image
     const { data } = await worker.recognize(req.file.buffer);
 
     const recognizedText = data.text.trim();
 
-    // Clean text to create a possible number-plate candidate
     const candidatePlateText = recognizedText
       .toUpperCase()
       .replace(/[^A-Z0-9]/g, "");
 
-    res.status(200).json({
+    const platePattern =
+      /[A-Z]{2}[0-9]{1,2}[A-Z]{1,3}[0-9]{4}/g;
+
+    const matches = candidatePlateText.match(platePattern);
+
+    const detectedPlate = matches ? matches[0] : "";
+
+    console.log("OCR Text:", recognizedText);
+    console.log("Detected Plate:", detectedPlate);
+
+    return res.status(200).json({
       success: true,
       message: "Image processed successfully.",
       fileName: req.file.originalname,
       recognizedText,
-      candidatePlateText
+      candidatePlateText,
+      detectedPlate
     });
 
   } catch (error) {
     console.error("OCR Error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Image processing failed.",
       error: error.message
