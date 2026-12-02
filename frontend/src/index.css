@@ -1,14 +1,149 @@
 
-html, body, #root {
-  width: 100%;
-  min-height: 100%;
+/* Navy Blue Website Theme */
+
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
 }
 
 body {
-  min-width: 320px;
+  background-color: #071B33;
+  color: #FFFFFF;
+  font-family: Arial, sans-serif;
 }
 
 #root {
   min-height: 100vh;
+  background-color: #071B33;
+}
+
+/* Main dashboard background */
+.dashboard,
+.main-content,
+.content,
+.page-content {
+  background-color: #071B33;
+  color: #FFFFFF;
+}
+
+/* Cards */
+.card,
+.stat-card {
+  background-color: #102B4C;
+  color: #FFFFFF;
+  border: 1px solid #1E4268;
+  border-radius: 12px;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  color: #FFFFFF;
+}
+
+/* Input fields */
+input,
+select,
+textarea {
+  background-color: #163653;
+  color: #FFFFFF;
+  border: 1px solid #315779;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+}
+
+/* COMPLETE NAVY BLUE THEME */
+
+* {
+  background-color: #071B33 !important;
+  color: #FFFFFF !important;
+  border-color: #071B33 !important;
+  box-shadow: none !important;
+}
+
+/* Entire website */
+html,
+body,
+#root {
+  background: #071B33 !important;
+  color: white !important;
+  min-height: 100vh;
+}
+
+/* All sections and cards */
+div,
+section,
+main,
+aside,
+header,
+footer,
+article {
+  background-color: #071B33 !important;
+  color: white !important;
+}
+
+/* Tables */
+table,
+thead,
+tbody,
+tr,
+th,
+td {
+  background-color: #071B33 !important;
+  color: white !important;
+}
+
+/* Forms */
+input,
+select,
+textarea,
+button {
+  background-color: #071B33 !important;
+  color: white !important;
+  border: 1px solid #071B33 !important;
+}
+
+/* Headings and text */
+h1, h2, h3, h4, p, span, label {
+  color: white !important;
+}
+
+/* ONE SOLID NAVY BLUE EVERYWHERE */
+
+html,
+body,
+#root,
+#root *,
+#root *::before,
+#root *::after {
+  background: #071B33 !important;
+  background-image: none !important;
+  border-color: #071B33 !important;
+  box-shadow: none !important;
+}
+
+/* All text white */
+#root *,
+body {
+  color: #FFFFFF !important;
+}
+
+/* Remove coloured effects */
+button,
+input,
+select,
+textarea {
+  background: #071B33 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #071B33 !important;
 }

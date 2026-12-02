@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const transactionSchema = new mongoose.Schema(
@@ -27,6 +28,17 @@ const transactionSchema = new mongoose.Schema(
       type: String,
       enum: ["OPEN", "CLOSED"],
       default: "CLOSED"
+    },
+
+    transactionType: {
+      type: String,
+      enum: ["RFID", "AI Detection", "Manual"],
+      default: "Manual"
+    },
+
+    rfidTagId: {
+      type: String,
+      default: null
     }
   },
   { timestamps: true }

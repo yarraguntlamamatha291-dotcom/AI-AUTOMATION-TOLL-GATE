@@ -7,9 +7,12 @@ const connectDB = require("./config/db");
 
 const app = express();
 
+// Import routes
 const vehicleRoutes = require("./routes/vehicleRoutes");
 const transactionRoutes = require("./routes/transactionRoutes");
 const detectionRoutes = require("./routes/detectionRoutes");
+const trafficRoutes = require("./routes/trafficRoutes");
+const plazaRoutes = require("./routes/plazaRoutes");
 
 // Middleware
 app.use(cors({
@@ -30,6 +33,8 @@ app.get("/", (req, res) => {
 app.use("/api/vehicles", vehicleRoutes);
 app.use("/api/transactions", transactionRoutes);
 app.use("/api/detection", detectionRoutes);
+app.use("/api/traffic", trafficRoutes);
+app.use("/api/plazas", plazaRoutes);
 
 // Server port
 const PORT = process.env.PORT || 5000;

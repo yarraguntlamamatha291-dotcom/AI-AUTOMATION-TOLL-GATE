@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const vehicleSchema = new mongoose.Schema(
@@ -19,6 +20,21 @@ const vehicleSchema = new mongoose.Schema(
     ownerName: {
       type: String,
       default: "Unknown"
+    },
+
+    // RFID identification
+    rfidTagId: {
+      type: String,
+      unique: true,
+      sparse: true,
+      uppercase: true,
+      trim: true,
+      default: undefined
+    },
+
+    rfidEnabled: {
+      type: Boolean,
+      default: false
     }
   },
   { timestamps: true }

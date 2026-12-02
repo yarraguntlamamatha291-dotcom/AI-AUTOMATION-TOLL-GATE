@@ -9,6 +9,7 @@ const CameraDetection = () => {
   const [cameraStatus, setCameraStatus] = useState("Not Connected");
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [detectedPlate, setDetectedPlate] = useState("");
 
   const startCamera = async () => {
     try {
@@ -90,9 +91,16 @@ const CameraDetection = () => {
         if (!response.ok) {
           throw new Error(result.message || "Upload failed.");
         }
-
-        setMessage("Vehicle image sent successfully!");
-        setError("");
+setMessage("Vehicle image processed successfully!");
+setDetectedPlate(
+  result.detectedPlate ||
+  result.candidatePlateText ||
+  result.recognizedText ||
+  "No number plate detected"
+);
+setError("");
+        
+        
 
       } catch (err) {
         setError(err.message || "Backend connection failed.");
@@ -138,6 +146,11 @@ const CameraDetection = () => {
 
       {error && <p className="error-message">{error}</p>}
       {message && <p className="success-message">{message}</p>}
+      {detectedPlate && (
+  <p className="success-message">
+    Detected Number Plate: <strong>{detectedPlate}</strong>
+  </p>
+)}
     </div>
   );
 };

@@ -1,9 +1,21 @@
 
+/* ==========================================
+   AI AUTOMATION TOLL GATE
+   ORIGINAL NAVY BLUE THEME
+========================================== */
+
 /* GLOBAL */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #07111f;
 }
 
 body {
@@ -12,7 +24,10 @@ body {
   color: #f1f5f9;
 }
 
-button, input {
+button,
+input,
+select,
+textarea {
   font: inherit;
 }
 
@@ -41,6 +56,7 @@ button, input {
 .login-card h1 {
   font-size: 27px;
   margin: 18px 0 8px;
+  color: #f1f5f9;
 }
 
 .login-card p {
@@ -90,168 +106,34 @@ button, input {
   background: #7dd3fc;
 }
 
-/* DASHBOARD */
+/* DASHBOARD LAYOUT */
 .dashboard-layout {
+  display: grid !important;
+  grid-template-columns: 250px minmax(0, 1fr) !important;
+  width: 100%;
   min-height: 100vh;
-  display: flex;
+  align-items: stretch;
   background: #07111f;
 }
 
+/* SIDEBAR */
 .sidebar {
-  width: 250px;
+  width: 250px !important;
+  min-width: 250px !important;
+  height: 100vh;
   min-height: 100vh;
-  padding: 28px 18px;
+  padding: 28px 18px 30px;
   background: #0d1b2d;
   border-right: 1px solid #1e344c;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  max-height: 100vh;
+  flex-shrink: 0;
 }
 
 .sidebar h2 {
   color: #38bdf8;
   margin-bottom: 35px;
-}
-
-.sidebar a,
-.sidebar button {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  margin: 9px 0;
-  color: #a9b8ca;
-  text-align: left;
-  text-decoration: none;
-  background: transparent;
-  border: none;
-  border-radius: 9px;
-  cursor: pointer;
-}
-
-.sidebar a:hover,
-.sidebar button:hover {
-  color: white;
-  background: #183653;
-}
-
-.main-content {
-  flex: 1;
-  min-width: 0;
-  padding: 30px;
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 30px;
-}
-
-.topbar h1 {
-  font-size: 27px;
-}
-
-.topbar p {
-  margin-top: 7px;
-  color: #94a3b8;
-}
-
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  margin: 25px 0;
-}
-
-.stat-card {
-  padding: 23px;
-  background: #10243a;
-  border: 1px solid #1d3b58;
-  border-radius: 15px;
-}
-
-.stat-card p {
-  color: #9fb0c4;
-  margin-bottom: 14px;
-}
-
-.stat-card h2 {
-  font-size: 28px;
-  color: #f8fafc;
-}
-
-.stat-card svg {
-  color: #38bdf8;
-  margin-bottom: 15px;
-}
-
-.chart-container {
-  padding: 25px;
-  margin-top: 25px;
-  background: #10243a;
-  border: 1px solid #1d3b58;
-  border-radius: 15px;
-}
-
-.chart-container h2 {
-  margin-bottom: 20px;
-}
-
-@media (max-width: 1000px) {
-  .stat-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 650px) {
-  .dashboard-layout {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-    min-height: auto;
-  }
-
-  .main-content {
-    padding: 18px;
-  }
-
-  .stat-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .topbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .login-card {
-    padding: 25px;
-  }
-}
-
-/* DASHBOARD LAYOUT FIX */
-
-.dashboard-layout {
-  display: flex !important;
-  flex-direction: row !important;
-  width: 100%;
-  min-height: 100vh;
-  align-items: stretch;
-}
-
-.sidebar {
-  width: 250px;
-  min-width: 250px;
-  min-height: 100vh;
-  flex-shrink: 0;
-  padding: 28px 18px;
-}
-
-.main-content {
-  flex: 1;
-  min-width: 0;
-  padding: 30px;
-  overflow-x: hidden;
 }
 
 .menu-heading {
@@ -264,16 +146,21 @@ button, input {
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
   padding: 13px;
   margin: 7px 0;
+  border: none;
   border-radius: 9px;
   color: #a9b8ca;
+  background: transparent;
+  text-align: left;
   cursor: pointer;
 }
 
 .menu-item svg {
   width: 20px;
   height: 20px;
+  flex-shrink: 0;
 }
 
 .menu-item:hover,
@@ -282,11 +169,57 @@ button, input {
   color: #38bdf8;
 }
 
+.sidebar a,
+.sidebar button {
+  text-decoration: none;
+}
+
 .logout-button {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
   margin-top: 35px;
+  padding: 13px;
+  color: #a9b8ca;
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  color: white;
+  background: #183653;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  width: 100%;
+  min-width: 0;
+  grid-column: 2;
+  grid-row: 1;
+  padding: 30px;
+  overflow-x: hidden;
+  background: #07111f;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.topbar h1 {
+  font-size: 27px;
+  color: #f1f5f9;
+}
+
+.topbar p {
+  margin-top: 7px;
+  color: #94a3b8;
 }
 
 .admin-profile {
@@ -297,6 +230,7 @@ button, input {
   color: #22c55e;
 }
 
+/* WELCOME BANNER */
 .welcome-banner {
   display: flex;
   justify-content: space-between;
@@ -316,6 +250,7 @@ button, input {
 
 .welcome-banner h1 {
   margin-bottom: 10px;
+  color: #f1f5f9;
 }
 
 .welcome-banner span {
@@ -327,11 +262,39 @@ button, input {
   flex-shrink: 0;
 }
 
+/* STATISTICS CARDS */
+.stat-grid,
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
+  width: 100%;
   margin: 25px 0;
+}
+
+.stat-card {
+  width: 100%;
+  min-width: 0;
+  padding: 23px;
+  background: #10243a;
+  border: 1px solid #1d3b58;
+  border-radius: 15px;
+  overflow-wrap: break-word;
+}
+
+.stat-card p {
+  color: #9fb0c4;
+  margin-bottom: 14px;
+}
+
+.stat-card h2 {
+  font-size: 28px;
+  color: #f8fafc;
+}
+
+.stat-card svg {
+  color: #38bdf8;
+  margin-bottom: 15px;
 }
 
 .stat-card span {
@@ -346,12 +309,22 @@ button, input {
   color: #38bdf8;
 }
 
-.chart-section {
+/* CHARTS */
+.chart-section,
+.chart-container {
+  width: 100%;
+  min-width: 0;
   padding: 25px;
   margin-top: 25px;
   background: #10243a;
   border: 1px solid #1d3b58;
   border-radius: 15px;
+}
+
+.chart-section h2,
+.chart-container h2 {
+  margin-bottom: 20px;
+  color: #f1f5f9;
 }
 
 .chart-section p {
@@ -361,64 +334,107 @@ button, input {
 
 .chart-container {
   height: 300px;
-  width: 100%;
-  margin-top: 20px;
 }
 
-@media (max-width: 900px) {
-  .stats-grid {
+/* PAGE SECTIONS */
+.page-section {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.page-section > .stat-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.page-section .stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.page-section .stats-grid .stat-card {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* GENERAL INPUTS */
+input,
+select,
+textarea {
+  background: #071626;
+  color: #f1f5f9;
+  border: 1px solid #29435e;
+  border-radius: 8px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+/* TABLES */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #f1f5f9;
+}
+
+th {
+  background: #183653;
+  color: #38bdf8;
+  padding: 12px;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #1e344c;
+  color: #dbeafe;
+}
+
+/* BUTTONS */
+button {
+  cursor: pointer;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07111f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #244566;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1200px) {
+  .stats-grid,
+  .page-section .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .stat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 650px) {
-  .dashboard-layout {
-    flex-direction: column !important;
-  }
-
-  .sidebar {
-    width: 100%;
-    min-width: 0;
-    min-height: auto;
-  }
-
-  .main-content {
-    padding: 18px;
-  }
-
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* FINAL DASHBOARD LAYOUT FIX */
-
-.dashboard-layout {
-  display: grid !important;
-  grid-template-columns: 250px minmax(0, 1fr) !important;
-  width: 100% !important;
-  min-height: 100vh;
-  align-items: stretch;
-}
-
-.sidebar {
-  width: 250px !important;
-  min-width: 250px !important;
-  min-height: 100vh;
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.main-content {
-  width: 100%;
-  min-width: 0;
-  grid-column: 2;
-  grid-row: 1;
-  padding: 30px;
-  overflow-x: hidden;
-}
-
-@media (max-width: 600px) {
   .dashboard-layout {
     display: flex !important;
     flex-direction: column !important;
@@ -427,92 +443,567 @@ button, input {
   .sidebar {
     width: 100% !important;
     min-width: 0 !important;
+    height: auto;
     min-height: auto;
+    max-height: 300px;
+    overflow-y: auto !important;
   }
 
   .main-content {
+    width: 100%;
     padding: 18px;
   }
-}
 
-
-/* RESPONSIVE SETTINGS PAGE FIX */
-
-.page-section {
-  width: 100%;
-  min-width: 0;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  width: 100%;
-  min-width: 0;
-}
-
-.stats-grid .stat-card {
-  width: 100%;
-  min-width: 0;
-  overflow-wrap: break-word;
-}
-
-.page-section > .stat-card {
-  width: 100%;
-  min-width: 0;
-}
-
-@media (max-width: 650px) {
-  .stats-grid {
+  .stat-grid,
+  .stats-grid,
+  .page-section .stats-grid {
     grid-template-columns: 1fr;
   }
-}
-/* FINAL SETTINGS PAGE WIDTH FIX */
 
-.page-section,
-.stats-grid,
-.stats-grid .stat-card {
-  box-sizing: border-box;
-  max-width: 100%;
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .welcome-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .login-card {
+    padding: 25px;
+  }
 }
 
-.stats-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 14px;
-}
-/* PREVENT SETTINGS PAGE OVERFLOW */
+/* =================================
+   NAVY BLUE DASHBOARD PAGE FIX
+================================= */
 
+/* Main dashboard background */
+.dashboard-layout,
+.main-content,
 .page-section {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  overflow-x: hidden;
+  background: #07111f !important;
+  color: #f1f5f9 !important;
 }
 
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
+/* Top heading area */
+.topbar {
+  background: transparent !important;
 }
 
-.stats-grid .stat-card {
-  min-width: 0;
-  max-width: 100%;
-  box-sizing: border-box;
+.topbar h1 {
+  color: #ffffff !important;
 }
 
-@media (max-width: 1200px) {
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.topbar p {
+  color: #94a3b8 !important;
 }
 
-@media (max-width: 650px) {
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
+/* All dashboard cards */
+.stat-card,
+.chart-section,
+.chart-container,
+.welcome-banner,
+.page-section > div,
+.page-section > section {
+  background: #10243a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #1d3b58 !important;
+}
+
+/* Card text */
+.stat-card p,
+.stat-card span,
+.welcome-banner span,
+.page-section p {
+  color: #cbd5e1 !important;
+}
+
+/* Card headings */
+.stat-card h2,
+.chart-section h2,
+.chart-container h2,
+.welcome-banner h1 {
+  color: #ffffff !important;
+}
+
+/* Table */
+table {
+  background: #10243a !important;
+  color: #ffffff !important;
+}
+
+thead,
+th {
+  background: #183653 !important;
+  color: #38bdf8 !important;
+}
+
+tbody,
+tr,
+td {
+  background: #10243a !important;
+  color: #dbeafe !important;
+  border-color: #29435e !important;
+}
+
+/* Table row hover */
+tbody tr:hover td {
+  background: #183653 !important;
+}
+
+/* Buttons */
+button {
+  color: #ffffff;
+}
+
+/* Refresh buttons */
+.topbar button,
+.welcome-banner button {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+/* Sidebar remains original navy */
+.sidebar {
+  background: #0d1b2d !important;
+}
+
+/* ======================================
+   COMPLETE NAVY BLUE THEME - ALL PAGES
+====================================== */
+
+:root {
+  --navy-main: #07111f;
+  --navy-sidebar: #0d1b2d;
+  --navy-card: #10243a;
+  --navy-hover: #183653;
+  --navy-border: #29435e;
+  --navy-blue: #38bdf8;
+  --navy-white: #f1f5f9;
+  --navy-muted: #94a3b8;
+}
+
+/* Entire application */
+html,
+body,
+#root {
+  background: #07111f !important;
+  color: #f1f5f9 !important;
+  min-height: 100%;
+}
+
+/* All major page containers */
+#root .dashboard-layout,
+#root .main-content,
+#root .page-section,
+#root main,
+#root .content {
+  background: #07111f !important;
+  color: #f1f5f9 !important;
+}
+
+/* All page sections and containers */
+#root .main-content section,
+#root .main-content article,
+#root .main-content .panel,
+#root .main-content .card,
+#root .main-content .stat-card,
+#root .main-content .chart-section,
+#root .main-content .chart-container {
+  background-color: #10243a !important;
+  color: #f1f5f9 !important;
+  border-color: #29435e !important;
+}
+
+/* Sidebar */
+#root .sidebar {
+  background: #0d1b2d !important;
+  color: #f1f5f9 !important;
+  border-color: #29435e !important;
+}
+
+/* Sidebar menu */
+#root .menu-item {
+  color: #cbd5e1 !important;
+  background: transparent !important;
+}
+
+#root .menu-item:hover,
+#root .menu-item.active {
+  background: #183653 !important;
+  color: #38bdf8 !important;
+}
+
+/* All headings */
+#root h1,
+#root h2,
+#root h3,
+#root h4 {
+  color: #ffffff !important;
+}
+
+/* All normal text */
+#root p,
+#root label,
+#root td,
+#root th,
+#root span {
+  color: #dbeafe;
+}
+
+/* Cards */
+#root .stat-card,
+#root .chart-section,
+#root .chart-container {
+  background: #10243a !important;
+  border: 1px solid #29435e !important;
+}
+
+/* Welcome banner */
+#root .welcome-banner {
+  background: linear-gradient(120deg, #123b61, #10243a) !important;
+  border: 1px solid #24547b !important;
+}
+
+/* Tables */
+#root table {
+  background: #10243a !important;
+}
+
+#root thead,
+#root th {
+  background: #183653 !important;
+  color: #38bdf8 !important;
+}
+
+#root tbody,
+#root tr,
+#root td {
+  background: #10243a !important;
+  color: #dbeafe !important;
+  border-color: #29435e !important;
+}
+
+#root tbody tr:hover td {
+  background: #183653 !important;
+}
+
+/* Forms and input fields */
+#root input,
+#root select,
+#root textarea {
+  background: #071626 !important;
+  color: #ffffff !important;
+  border: 1px solid #29435e !important;
+}
+
+#root input::placeholder,
+#root textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Buttons */
+#root button {
+  color: #ffffff;
+}
+
+#root button[type="submit"] {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+/* Links and highlights */
+#root a {
+  color: #38bdf8;
+}
+
+/* Icons */
+#root svg {
+  color: inherit;
+}
+
+/* Charts */
+#root .recharts-cartesian-grid line {
+  stroke: #29435e;
+}
+
+#root .recharts-text {
+  fill: #cbd5e1;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07111f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #29435e;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+/* COMPLETE NAVY BLUE SIDEBAR */
+
+#root .sidebar {
+  background: #0B1F3A !important;
+  color: #FFFFFF !important;
+  border-right: 1px solid #29476B !important;
+}
+
+/* Sidebar logo */
+#root .sidebar h2 {
+  color: #38BDF8 !important;
+}
+
+/* Sidebar menu headings */
+#root .sidebar .menu-heading {
+  color: #94A3B8 !important;
+}
+
+/* Sidebar menu items */
+#root .sidebar .menu-item {
+  background: transparent !important;
+  color: #E2E8F0 !important;
+}
+
+/* Hover and active menu */
+#root .sidebar .menu-item:hover,
+#root .sidebar .menu-item.active {
+  background: #1B3B60 !important;
+  color: #38BDF8 !important;
+}
+
+/* Sidebar icons */
+#root .sidebar svg {
+  color: #38BDF8 !important;
+}
+
+/* Logout and back buttons */
+#root .sidebar .logout-button {
+  color: #E2E8F0 !important;
+  background: transparent !important;
+}
+
+#root .sidebar .logout-button:hover {
+  background: #1B3B60 !important;
+  color: #FFFFFF !important;
+}
+/* EXTRA DARK NAVY SIDEBAR */
+
+#root .dashboard-layout .sidebar {
+  background-color: #061326 !important;
+  border-right: 1px solid #193451 !important;
+  color: #ffffff !important;
+}
+
+/* Logo */
+#root .dashboard-layout .sidebar h2 {
+  color: #38bdf8 !important;
+}
+
+/* Menu headings */
+#root .dashboard-layout .sidebar .menu-heading {
+  color: #7188a5 !important;
+}
+
+/* Menu items */
+#root .dashboard-layout .sidebar .menu-item {
+  background: transparent !important;
+  color: #dbeafe !important;
+}
+
+/* Active menu */
+#root .dashboard-layout .sidebar .menu-item.active,
+#root .dashboard-layout .sidebar .menu-item:hover {
+  background: #173B64 !important;
+  color: #38bdf8 !important;
+}
+
+/* Sidebar icons */
+#root .dashboard-layout .sidebar .menu-item svg {
+  color: #38bdf8 !important;
+}
+
+/* Logout */
+#root .dashboard-layout .sidebar .logout-button {
+  color: #dbeafe !important;
+  background: transparent !important;
+}
+
+#root .dashboard-layout .sidebar .logout-button:hover {
+  background: #173B64 !important;
+  color: #ffffff !important;
+}
+
+/* =========================================
+   COMPLETE DARK NAVY BLUE - ALL PAGES
+========================================= */
+
+:root {
+  --background: #07111f;
+  --sidebar: #061326;
+  --panel: #10243a;
+  --panel-light: #142d4e;
+  --hover: #183653;
+  --border: #29435e;
+  --accent: #38bdf8;
+  --white: #ffffff;
+  --muted: #cbd5e1;
+}
+
+/* Entire application */
+html,
+body,
+#root {
+  background: var(--background) !important;
+  color: var(--white) !important;
+}
+
+/* Main layout */
+#root .dashboard-layout,
+#root .main-content,
+#root .page-section,
+#root main {
+  background: var(--background) !important;
+  color: var(--white) !important;
+}
+
+/* All content containers - remove white backgrounds */
+#root .main-content div,
+#root .main-content section,
+#root .main-content article,
+#root .main-content aside {
+  background-color: var(--panel) !important;
+  color: var(--white) !important;
+}
+
+/* Header */
+#root .main-content .topbar {
+  background: transparent !important;
+}
+
+#root .topbar h1,
+#root .topbar h2 {
+  color: var(--white) !important;
+}
+
+/* Dashboard cards and panels */
+#root .stat-card,
+#root .chart-section,
+#root .chart-container,
+#root .welcome-banner,
+#root .card,
+#root .panel {
+  background: var(--panel) !important;
+  color: var(--white) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+
+/* Headings and text */
+#root .main-content h1,
+#root .main-content h2,
+#root .main-content h3,
+#root .main-content h4,
+#root .main-content p,
+#root .main-content label,
+#root .main-content span {
+  color: var(--white) !important;
+}
+
+/* Secondary text */
+#root .main-content small {
+  color: var(--muted) !important;
+}
+
+/* Tables */
+#root .main-content table {
+  background: var(--panel) !important;
+  color: var(--white) !important;
+  border-color: var(--border) !important;
+}
+
+#root .main-content thead,
+#root .main-content th {
+  background: var(--hover) !important;
+  color: var(--accent) !important;
+}
+
+#root .main-content tbody,
+#root .main-content tr,
+#root .main-content td {
+  background: var(--panel) !important;
+  color: var(--white) !important;
+  border-color: var(--border) !important;
+}
+
+/* Input fields */
+#root .main-content input,
+#root .main-content select,
+#root .main-content textarea {
+  background: var(--background) !important;
+  color: var(--white) !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* Buttons */
+#root .main-content button {
+  color: var(--white);
+}
+
+/* Sidebar - extra dark navy */
+#root .sidebar {
+  background: var(--sidebar) !important;
+  color: var(--white) !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+#root .sidebar .menu-item {
+  background: transparent !important;
+  color: var(--white) !important;
+}
+
+#root .sidebar .menu-item.active,
+#root .sidebar .menu-item:hover {
+  background: var(--hover) !important;
+  color: var(--accent) !important;
+}
+
+/* Keep blue buttons */
+#root .main-content button[type="submit"],
+#root .main-content .btn-primary {
+  background: #2563eb !important;
+  color: var(--white) !important;
+}
+
+/* Charts */
+#root .recharts-cartesian-grid line {
+  stroke: var(--border) !important;
+}
+
+#root .recharts-text {
+  fill: var(--muted) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hover);
+  border-radius: 10px;
 }
