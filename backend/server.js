@@ -15,9 +15,17 @@ const trafficRoutes = require("./routes/trafficRoutes");
 const plazaRoutes = require("./routes/plazaRoutes");
 
 // Middleware
-app.use(cors({
-  origin: "http://localhost:5173"
-}));
+// Middleware
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://ai-automation-toll-gate.netlify.app"
+    ]
+  })
+);
+  
+
 
 app.use(express.json());
 
